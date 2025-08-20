@@ -1,0 +1,22 @@
+# config.yaml
+poll_interval: 10s      # глобальный интервал опроса (можно переопределить у сервиса)
+timeout: 5s             # глобальный таймаут запроса
+concurrency: 5          # количество одновременных проверок (воркеров)
+
+telegram:
+  bot_token: ""         # опционально: токен бота (если пусто — уведомления отключены)
+  chat_id: ""           # опционально: ID чата или @username
+
+services:
+  - name: Example
+    url: https://example.com
+    method: GET
+    headers:
+      User-Agent: GoServiceMonitor/1.0
+    expect_status: [200, 204]
+    interval: 15s       # опционально: индивидуальный интервал
+
+  - name: Google
+    url: https://www.google.com
+    method: GET
+    expect_status: [200]
